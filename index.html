@@ -162,22 +162,42 @@
     }
 
     .tab-btn {
-      background: transparent;
-      color: var(--muted-foreground);
-      border: 1px solid transparent;
+      background: rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .tab-btn:hover {
-      color: var(--foreground);
-      border-color: var(--border);
+      background: rgba(148, 163, 184, 0.16);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.34);
     }
     .tab-btn[data-active="true"] {
       background: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+    }
+    html[data-standalone="light"] .tab-btn,
+    #app-shell[data-theme-override="light"] .tab-btn {
+      background: #f8fafc;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    html[data-standalone="light"] .tab-btn:hover,
+    #app-shell[data-theme-override="light"] .tab-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    html[data-standalone="light"] .tab-btn[data-active="true"],
+    #app-shell[data-theme-override="light"] .tab-btn[data-active="true"] {
+      background: rgba(2, 132, 199, 0.13);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.48);
+      box-shadow: none;
     }
 
     .ctrl-btn {
@@ -191,15 +211,38 @@
       border-color: var(--primary);
     }
     .ctrl-btn[data-active="true"] {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      background: rgba(14, 165, 233, 0.22);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.58);
+    }
+    html[data-standalone="light"] .ctrl-btn,
+    #app-shell[data-theme-override="light"] .ctrl-btn {
+      background: #f8fafc;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    html[data-standalone="light"] .ctrl-btn:hover,
+    #app-shell[data-theme-override="light"] .ctrl-btn:hover {
+      background: #e2e8f0;
+      border-color: #0284c7;
+    }
+    html[data-standalone="light"] .ctrl-btn[data-active="true"],
+    #app-shell[data-theme-override="light"] .ctrl-btn[data-active="true"] {
+      background: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.48);
     }
 
     .ctrl-btn-risk[data-active="true"] {
-      background: #d97706;
-      color: #ffffff;
-      border-color: #f59e0b;
+      background: rgba(217, 119, 6, 0.24);
+      color: #fef3c7;
+      border-color: rgba(245, 158, 11, 0.62);
+    }
+    html[data-standalone="light"] .ctrl-btn-risk[data-active="true"],
+    #app-shell[data-theme-override="light"] .ctrl-btn-risk[data-active="true"] {
+      background: rgba(217, 119, 6, 0.14);
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.52);
     }
 
     .canvas-stage {
@@ -370,7 +413,7 @@
         <button id="btn-cutaway" type="button" class="ctrl-btn px-2.5 py-1 rounded-lg text-xs font-medium" data-active="false">
           Cutaway / X-Ray
         </button>
-        <button id="btn-battery" type="button" class="ctrl-btn px-2.5 py-1 rounded-lg text-xs font-medium" data-active="true">
+        <button id="btn-battery" type="button" class="ctrl-btn px-2.5 py-1 rounded-lg text-xs font-medium" data-active="false">
           1S 18650 Cell
         </button>
         <button id="btn-risks" type="button" class="ctrl-btn ctrl-btn-risk px-2.5 py-1 rounded-lg text-xs font-medium" data-active="false">
@@ -393,7 +436,7 @@
       <div id="status-chip"
            class="status-pill hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0">
         <span class="inline-block w-1.5 h-1.5 rounded-full shrink-0" style="background: #10b981;"></span>
-        <span>LoRa 433.92 MHz (+12 dBm) · 1S 18650</span>
+        <span id="status-chip-text">LoRa 433.92 MHz (+12 dBm) · 5 V USB (No 18650)</span>
       </div>
 
       <div id="tide-control" class="hidden items-center gap-2 min-w-[210px] sm:min-w-[240px] flex-1 sm:flex-initial justify-end">
@@ -1533,7 +1576,7 @@
       theme: (hooks.initialTheme === 'light' || hooks.initialTheme === 'dark' || hooks.initialTheme === 'auto') ? hooks.initialTheme : 'auto',
       labels: true,
       autoRotate: false,
-      batteryInserted: hooks.initialBattery != null ? Boolean(hooks.initialBattery) : true,
+      batteryInserted: hooks.initialBattery != null ? Boolean(hooks.initialBattery) : false,
       showRisks: hooks.initialRisks != null ? Boolean(hooks.initialRisks) : false,
       explodedTarget: 0,
       explodedCurr: 0,
@@ -5126,7 +5169,7 @@
     var WATER_Y = 6.70;
 
     // ----------------------------------------------------------------------
-    // PART REGISTRY — Plain Vietnamese, cautious scientific phrasing (no "100%")
+    // PART REGISTRY — Plain English, cautious scientific phrasing (no absolute claims)
     // ----------------------------------------------------------------------
     scene.registerPart('gw_perfboard', {
       name: 'Board 2 — Green Double-Sided Perfboard (7 × 9 cm)',
@@ -7591,6 +7634,7 @@
     var btnTheme = document.getElementById('btn-theme');
     var btnReset = document.getElementById('btn-reset');
     var statusChip = document.getElementById('status-chip');
+    var statusChipText = document.getElementById('status-chip-text');
     var tideControl = document.getElementById('tide-control');
     var sliderTide = document.getElementById('slider-tide');
     var tideReadout = document.getElementById('tide-readout');
@@ -7629,7 +7673,7 @@
       view: 'overview',
       exploded: false,
       cutaway: false,
-      battery: true,
+      battery: false,
       risks: false,
       labels: true,
       autoRotate: false,
@@ -7695,7 +7739,7 @@
       }
       if (btnTheme) {
         btnTheme.textContent = next === 'light' ? 'Theme: Light' : 'Theme: Dark';
-        setBtnActive(btnTheme, next === 'light');
+        setBtnActive(btnTheme, false);
       }
     }
 
@@ -7717,6 +7761,11 @@
       }
       if (statusChip) {
         statusChip.classList.toggle('sm:inline-flex', !isField);
+      }
+      if (statusChipText) {
+        statusChipText.textContent = uiState.battery
+          ? 'LoRa 433.92 MHz (+12 dBm) · 1S 18650 Installed'
+          : 'LoRa 433.92 MHz (+12 dBm) · 5 V USB (No 18650)';
       }
       if (sliderTide) sliderTide.value = String(uiState.tide);
       if (tideReadout) tideReadout.textContent = formatTide(uiState.tide);
@@ -7913,7 +7962,11 @@
       api.setTheme(uiState.theme === 'dark' ? 'light' : 'dark');
     });
     btnReset.addEventListener('click', function () {
+      uiState.selectedPart = null;
+      uiState.hoveredPart = null;
+      rawCtrl.selectPart(null);
       rawCtrl.setView(uiState.view, false);
+      renderInspector(getFallbackInspector());
     });
     if (sliderTide) {
       sliderTide.addEventListener('input', function () {

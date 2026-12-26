@@ -2,7 +2,7 @@
 
 Interactive **Lite 3D hardware viewer** for a **home/bench water-monitoring simulation** powered via a **5 V power bank or laptop USB port** (ABS sensor node enclosure + LoRa `433.92 MHz` gateway + 4-probe separate-cup layout + proposed outdoor mounting preview).
 
-> Built as a **single self-contained `index.html`** (`404,657` bytes, `~395 KiB` / `405 kB`; zero external CDN or library dependencies) using lightweight WebGL 1.0 with automatic Canvas 2D fallback so it opens smoothly on both desktop and mobile browsers. The interactive UI inside `index.html` is in English.
+> Built as a **single self-contained `index.html`** (`406,754` bytes, `~397 KiB` / `407 kB`; zero external CDN or library dependencies) using lightweight WebGL 1.0 with automatic Canvas 2D fallback so it opens smoothly on both desktop and mobile browsers. The interactive UI inside `index.html` is in English.
 
 ## Features
 
@@ -12,7 +12,7 @@ Interactive **Lite 3D hardware viewer** for a **home/bench water-monitoring simu
   3. `Board 2 Gateway` — LoRa receiver board close-up
   4. `4 Probes & Separate Cups` — 4 water probes (pH in its own cup; DS18B20, TDS, and sealed-cap MJKDZ Turbidity in the second cup)
   5. `Proposed Outdoor Layout` — outdoor canal-mounting concept with interactive tide slider (`LLW -24 cm` to `HHW +10 cm`)
-- **8 Interactive Controls**: Exploded view (`Exploded`), Cutaway / X-Ray, 1S 18650 battery toggle (`1S 18650 Cell`), **`3 Design Notes`**, Labels, Auto-Rotate, light/dark theme toggle (`Theme: Dark` / `Theme: Light`), and Reset View (plus a collapsible `Controls` toggle on narrow mobile screens).
+- **8 Interactive Controls**: Exploded view (`Exploded`), Cutaway / X-Ray, 1S 18650 battery toggle (`1S 18650 Cell`, off by default), **`3 Design Notes`**, Labels, Auto-Rotate, light/dark theme toggle (`Theme: Dark` / `Theme: Light`), and Reset View (plus a collapsible `Controls` toggle on narrow mobile screens).
 - **Click/Hover Inspector**: English part descriptions, key dimensions, GPIO assignments, and practical setup reminders.
 
 ## How to View
