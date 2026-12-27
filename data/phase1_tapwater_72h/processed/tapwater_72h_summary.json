@@ -1,0 +1,2290 @@
+{
+  "metadata": {
+    "dataset_name": "Phase 1 72.93h Tap-Water Burn-In (Bo 1)",
+    "water_source": "Unfiltered municipal tap water from an indoor residential sink",
+    "enclosure_lid_state": "OPEN throughout entire 72.93 h indoor test (for ventilation)",
+    "water_containers": "Two open-top halved plastic water bottles (separate container for pH vs TDS/DS18B20/MJKDZ)",
+    "sealant_material": "ZHANLIDA black electronic adhesive tube (rear code JC-804B) potted into the rear blue plastic housing cavity around the 3-pin wire connector behind the green PCB on the same MJKDZ probe (black optical U-slot left open; Seg 3 seq 271..296)",
+    "indoor_lighting_geometry": "Window curtains fully drawn/closed throughout; setup near room entrance door exposed only to indoor room lights and spill light from adjacent bathroom (no window daylight)",
+    "raw_csv_path": "phase1_node1_tapwater_72h_20261221_20261224.csv",
+    "raw_csv_bytes": 52988,
+    "raw_csv_sha256": "f7899a6d29304532bb2dbfecc0302af2d74bae031e835ae5fe20cfe3feb2b1e1",
+    "annotated_csv_path": "processed/tapwater_72h_annotated.csv",
+    "total_rows": 884,
+    "total_active_s": 262544,
+    "total_active_h": 72.9289,
+    "sd_formula": "sample standard deviation (ddof=1)",
+    "timestamp_caveat": "Phase 1 node has no RTC. Relative timing within each segment is exact via ESP32 uptime_s; approx_local_time_utc7 is reconstructed from documented UTC+07:00 window anchors.",
+    "tds_curve_caveat": "tds_est_ppm_uncal_25c uses the uncalibrated DFRobot/SMT3251 reference polynomial (2%/C compensation to 25 C, 0.5 factor) for indicative ordering only; raw tds_mV is primary.",
+    "qc_flag_counts": {
+      "OK": 849,
+      "BOOT_WARMUP": 9,
+      "MAINT_TURB_UNPLUGGED": 26
+    }
+  },
+  "segments_overview": {
+    "seg1": {
+      "n_rows": 7,
+      "seq_start": 1,
+      "seq_end": 7,
+      "uptime_start_s": 2,
+      "uptime_end_s": 1212,
+      "duration_h": 0.3367,
+      "approx_start_utc7": "2026-12-21T20:14:02+07:00",
+      "approx_end_utc7": "2026-12-21T20:34:12+07:00"
+    },
+    "seg2": {
+      "n_rows": 207,
+      "seq_start": 1,
+      "seq_end": 207,
+      "uptime_start_s": 2,
+      "uptime_end_s": 61215,
+      "duration_h": 17.0042,
+      "approx_start_utc7": "2026-12-21T20:36:47+07:00",
+      "approx_end_utc7": "2026-12-22T13:37:00+07:00"
+    },
+    "seg3": {
+      "n_rows": 670,
+      "seq_start": 1,
+      "seq_end": 670,
+      "uptime_start_s": 2,
+      "uptime_end_s": 200117,
+      "duration_h": 55.5881,
+      "approx_start_utc7": "2026-12-22T13:45:45+07:00",
+      "approx_end_utc7": "2026-12-24T21:21:00+07:00"
+    }
+  },
+  "official_grader": {
+    "full_csv": {
+      "report_json": "reports/grade_72h_full.json",
+      "overall_verdict": "FAIL",
+      "exit_code": 2,
+      "summary_counts": {
+        "PASS": 11,
+        "WARN": 4,
+        "FAIL": 1,
+        "SKIP": 0
+      },
+      "flagged_checks": [
+        {
+          "check_id": "node_reboots",
+          "status": "WARN",
+          "title": "Node reboots / backward seq",
+          "detail": "Node backward-seq reboots=2 (SD=2, GW=N/A); Gateway reboots=0."
+        },
+        {
+          "check_id": "sensor_t_water_c",
+          "status": "WARN",
+          "title": "Digital sensor: t_water_c",
+          "detail": "min=26.75, med=28.94, max=30.19 C; NA=0/884; max_const_run=14. Issues: flat reading for 14 consecutive samples"
+        },
+        {
+          "check_id": "sensor_turb_adc_mV",
+          "status": "FAIL",
+          "title": "ADC sensor: turb_adc_mV (MJKDZ <2500 mV)",
+          "detail": "min=142, med=1523, max=1752 mV; max_const_run=26. Issues: transient low turbidity <800 mV (26x); frozen/stuck for 26 samples"
+        },
+        {
+          "check_id": "sensor_ph_adc_mV",
+          "status": "WARN",
+          "title": "ADC sensor: ph_adc_mV (PH-4502C & ground-loop)",
+          "detail": "min=1395, med=1522, max=1664 mV, drift=1.2 mV, std=19.4 mV, max_const_run=7. Issues: drift/ground-loop risk with active TDS (drift=1.2mV, range=269mV, r=0.01) — Pha 1 has NO isolation relay: NEVER submerge pH & TDS in same cup!"
+        },
+        {
+          "check_id": "sensor_battery",
+          "status": "WARN",
+          "title": "Battery consistency (bat_adc_mV vs bat_V)",
+          "detail": "1S 18650 connected (0.28..0.28 V); formula mismatches=0. Issues: battery discharged below 3.0 V (min=0.28 V); bat_adc_mV identical for 884 samples"
+        }
+      ]
+    },
+    "seg3_latest_epoch": {
+      "report_json": "reports/grade_72h_seg3.json",
+      "overall_verdict": "FAIL",
+      "exit_code": 2,
+      "summary_counts": {
+        "PASS": 12,
+        "WARN": 3,
+        "FAIL": 2,
+        "SKIP": 0
+      },
+      "flagged_checks": [
+        {
+          "check_id": "duration_coverage",
+          "status": "FAIL",
+          "title": "Test duration coverage",
+          "detail": "Node active=55.59h / target 72.0h (77.2%, pkts=670 ~77.5%). [gw_uptime=0.00h, pc_wall=0.00h, dead_downtime=0.00h]"
+        },
+        {
+          "check_id": "sensor_t_water_c",
+          "status": "WARN",
+          "title": "Digital sensor: t_water_c",
+          "detail": "min=26.75, med=29.00, max=30.19 C; NA=0/670; max_const_run=14. Issues: flat reading for 14 consecutive samples"
+        },
+        {
+          "check_id": "sensor_turb_adc_mV",
+          "status": "FAIL",
+          "title": "ADC sensor: turb_adc_mV (MJKDZ <2500 mV)",
+          "detail": "min=142, med=1520, max=1543 mV; max_const_run=26. Issues: transient low turbidity <800 mV (26x); frozen/stuck for 26 samples"
+        },
+        {
+          "check_id": "sensor_ph_adc_mV",
+          "status": "WARN",
+          "title": "ADC sensor: ph_adc_mV (PH-4502C & ground-loop)",
+          "detail": "min=1395, med=1520, max=1628 mV, drift=20.5 mV, std=18.9 mV, max_const_run=7. Issues: drift/ground-loop risk with active TDS (drift=20.5mV, range=233mV, r=0.30) — Pha 1 has NO isolation relay: NEVER submerge pH & TDS in same cup!"
+        },
+        {
+          "check_id": "sensor_battery",
+          "status": "WARN",
+          "title": "Battery consistency (bat_adc_mV vs bat_V)",
+          "detail": "1S 18650 connected (0.28..0.28 V); formula mismatches=0. Issues: battery discharged below 3.0 V (min=0.28 V); bat_adc_mV identical for 670 samples"
+        }
+      ]
+    }
+  },
+  "channel_stats": {
+    "overall_all_884": {
+      "t_water_c": {
+        "n": 884,
+        "na_count": 0,
+        "min": 26.75,
+        "max": 30.19,
+        "mean": 28.9585,
+        "sd": 0.6218,
+        "median": 28.94,
+        "iqr": 0.69,
+        "p05": 27.75,
+        "p25": 28.69,
+        "p75": 29.38,
+        "p95": 29.81
+      },
+      "t_air_c": {
+        "n": 884,
+        "na_count": 0,
+        "min": 29.42,
+        "max": 32.07,
+        "mean": 30.7126,
+        "sd": 0.485,
+        "median": 30.74,
+        "iqr": 0.76,
+        "p05": 29.92,
+        "p25": 30.33,
+        "p75": 31.09,
+        "p95": 31.4
+      },
+      "rh_pct": {
+        "n": 884,
+        "na_count": 0,
+        "min": 29.1,
+        "max": 54.0,
+        "mean": 42.1432,
+        "sd": 5.9987,
+        "median": 42.7,
+        "iqr": 10.6,
+        "p05": 32.23,
+        "p25": 36.7,
+        "p75": 47.3,
+        "p95": 50.5
+      },
+      "p_hpa": {
+        "n": 884,
+        "na_count": 0,
+        "min": 998.9,
+        "max": 1004.7,
+        "mean": 1001.9107,
+        "sd": 1.3741,
+        "median": 1002.2,
+        "iqr": 1.8,
+        "p05": 999.5,
+        "p25": 1001.1,
+        "p75": 1002.9,
+        "p95": 1004.0
+      },
+      "tds_mV": {
+        "n": 884,
+        "na_count": 0,
+        "min": 181.0,
+        "max": 252.0,
+        "mean": 220.8812,
+        "sd": 19.8844,
+        "median": 220.0,
+        "iqr": 36.0,
+        "p05": 193.0,
+        "p25": 202.0,
+        "p75": 238.0,
+        "p95": 248.0
+      },
+      "turb_adc_mV": {
+        "n": 884,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 1752.0,
+        "mean": 1481.6301,
+        "sd": 234.3721,
+        "median": 1523.0,
+        "iqr": 12.0,
+        "p05": 1501.0,
+        "p25": 1515.0,
+        "p75": 1527.0,
+        "p95": 1532.0
+      },
+      "ph_adc_mV": {
+        "n": 884,
+        "na_count": 0,
+        "min": 1395.0,
+        "max": 1664.0,
+        "mean": 1524.3937,
+        "sd": 19.3945,
+        "median": 1522.5,
+        "iqr": 23.0,
+        "p05": 1498.0,
+        "p25": 1513.0,
+        "p75": 1536.0,
+        "p95": 1552.0
+      },
+      "bat_adc_mV": {
+        "n": 884,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 142.0,
+        "mean": 142.0,
+        "sd": 0.0,
+        "median": 142.0,
+        "iqr": 0.0,
+        "p05": 142.0,
+        "p25": 142.0,
+        "p75": 142.0,
+        "p95": 142.0
+      },
+      "bat_V": {
+        "n": 884,
+        "na_count": 0,
+        "min": 0.28,
+        "max": 0.28,
+        "mean": 0.28,
+        "sd": 0.0,
+        "median": 0.28,
+        "iqr": 0.0,
+        "p05": 0.28,
+        "p25": 0.28,
+        "p75": 0.28,
+        "p95": 0.28
+      },
+      "t_air_minus_t_water_c": {
+        "n": 884,
+        "na_count": 0,
+        "min": 0.94,
+        "max": 4.0,
+        "mean": 1.7542,
+        "sd": 0.4076,
+        "median": 1.74,
+        "iqr": 0.39,
+        "p05": 1.2,
+        "p25": 1.52,
+        "p75": 1.91,
+        "p95": 2.467
+      },
+      "tds_est_ppm_uncal_25c": {
+        "n": 884,
+        "na_count": 0,
+        "min": 69.3285,
+        "max": 93.4051,
+        "mean": 82.9268,
+        "sd": 7.0243,
+        "median": 82.751,
+        "iqr": 12.7824,
+        "p05": 72.5472,
+        "p25": 76.4803,
+        "p75": 89.2627,
+        "p95": 92.5411
+      },
+      "turb_clean_mV": {
+        "n": 858,
+        "na_count": 26,
+        "min": 1404.0,
+        "max": 1752.0,
+        "mean": 1522.2249,
+        "sd": 22.3913,
+        "median": 1524.0,
+        "iqr": 12.0,
+        "p05": 1502.0,
+        "p25": 1516.0,
+        "p75": 1528.0,
+        "p95": 1532.0
+      },
+      "lora_ok": {
+        "n": 884,
+        "ok_count": 884,
+        "ok_pct": 100.0
+      }
+    },
+    "overall_steady_seq_ge_4": {
+      "t_water_c": {
+        "n": 875,
+        "na_count": 0,
+        "min": 26.75,
+        "max": 30.19,
+        "mean": 28.9671,
+        "sd": 0.6161,
+        "median": 28.94,
+        "iqr": 0.72,
+        "p05": 27.81,
+        "p25": 28.69,
+        "p75": 29.41,
+        "p95": 29.81
+      },
+      "t_air_c": {
+        "n": 875,
+        "na_count": 0,
+        "min": 29.42,
+        "max": 32.07,
+        "mean": 30.7145,
+        "sd": 0.487,
+        "median": 30.74,
+        "iqr": 0.77,
+        "p05": 29.914,
+        "p25": 30.325,
+        "p75": 31.095,
+        "p95": 31.403
+      },
+      "rh_pct": {
+        "n": 875,
+        "na_count": 0,
+        "min": 29.1,
+        "max": 54.0,
+        "mean": 42.1911,
+        "sd": 6.0042,
+        "median": 42.8,
+        "iqr": 10.6,
+        "p05": 32.2,
+        "p25": 36.7,
+        "p75": 47.3,
+        "p95": 50.53
+      },
+      "p_hpa": {
+        "n": 875,
+        "na_count": 0,
+        "min": 998.9,
+        "max": 1004.7,
+        "mean": 1001.9162,
+        "sd": 1.3737,
+        "median": 1002.2,
+        "iqr": 1.8,
+        "p05": 999.5,
+        "p25": 1001.1,
+        "p75": 1002.9,
+        "p95": 1004.0
+      },
+      "tds_mV": {
+        "n": 875,
+        "na_count": 0,
+        "min": 181.0,
+        "max": 252.0,
+        "mean": 221.136,
+        "sd": 19.8024,
+        "median": 220.0,
+        "iqr": 36.0,
+        "p05": 193.0,
+        "p25": 202.0,
+        "p75": 238.0,
+        "p95": 248.0
+      },
+      "turb_adc_mV": {
+        "n": 875,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 1739.0,
+        "mean": 1480.3314,
+        "sd": 235.006,
+        "median": 1523.0,
+        "iqr": 12.5,
+        "p05": 1501.0,
+        "p25": 1514.5,
+        "p75": 1527.0,
+        "p95": 1531.3
+      },
+      "ph_adc_mV": {
+        "n": 875,
+        "na_count": 0,
+        "min": 1489.0,
+        "max": 1664.0,
+        "mean": 1524.6503,
+        "sd": 18.4097,
+        "median": 1523.0,
+        "iqr": 23.0,
+        "p05": 1498.0,
+        "p25": 1513.0,
+        "p75": 1536.0,
+        "p95": 1552.0
+      },
+      "bat_adc_mV": {
+        "n": 875,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 142.0,
+        "mean": 142.0,
+        "sd": 0.0,
+        "median": 142.0,
+        "iqr": 0.0,
+        "p05": 142.0,
+        "p25": 142.0,
+        "p75": 142.0,
+        "p95": 142.0
+      },
+      "bat_V": {
+        "n": 875,
+        "na_count": 0,
+        "min": 0.28,
+        "max": 0.28,
+        "mean": 0.28,
+        "sd": 0.0,
+        "median": 0.28,
+        "iqr": 0.0,
+        "p05": 0.28,
+        "p25": 0.28,
+        "p75": 0.28,
+        "p95": 0.28
+      },
+      "t_air_minus_t_water_c": {
+        "n": 875,
+        "na_count": 0,
+        "min": 0.94,
+        "max": 4.0,
+        "mean": 1.7475,
+        "sd": 0.3983,
+        "median": 1.74,
+        "iqr": 0.39,
+        "p05": 1.197,
+        "p25": 1.52,
+        "p75": 1.91,
+        "p95": 2.39
+      },
+      "tds_est_ppm_uncal_25c": {
+        "n": 875,
+        "na_count": 0,
+        "min": 69.3285,
+        "max": 93.4051,
+        "mean": 83.0065,
+        "sd": 7.0075,
+        "median": 82.9467,
+        "iqr": 12.8652,
+        "p05": 72.5472,
+        "p25": 76.521,
+        "p75": 89.3862,
+        "p95": 92.5478
+      },
+      "turb_clean_mV": {
+        "n": 849,
+        "na_count": 26,
+        "min": 1404.0,
+        "max": 1739.0,
+        "mean": 1521.3168,
+        "sd": 17.9608,
+        "median": 1523.0,
+        "iqr": 11.0,
+        "p05": 1502.0,
+        "p25": 1516.0,
+        "p75": 1527.0,
+        "p95": 1532.0
+      },
+      "lora_ok": {
+        "n": 875,
+        "ok_count": 875,
+        "ok_pct": 100.0
+      }
+    },
+    "overall_steady_clean_turb": {
+      "n": 849,
+      "turb_clean_mV": {
+        "n": 849,
+        "na_count": 0,
+        "min": 1404.0,
+        "max": 1739.0,
+        "mean": 1521.3168,
+        "sd": 17.9608,
+        "median": 1523.0,
+        "iqr": 11.0,
+        "p05": 1502.0,
+        "p25": 1516.0,
+        "p75": 1527.0,
+        "p95": 1532.0
+      }
+    },
+    "seg1": {
+      "t_water_c": {
+        "n": 7,
+        "na_count": 0,
+        "min": 27.88,
+        "max": 28.38,
+        "mean": 28.2586,
+        "sd": 0.169,
+        "median": 28.31,
+        "iqr": 0.0,
+        "p05": 28.009,
+        "p25": 28.31,
+        "p75": 28.31,
+        "p95": 28.359
+      },
+      "t_air_c": {
+        "n": 7,
+        "na_count": 0,
+        "min": 30.44,
+        "max": 30.67,
+        "mean": 30.5857,
+        "sd": 0.0759,
+        "median": 30.59,
+        "iqr": 0.06,
+        "p05": 30.479,
+        "p25": 30.57,
+        "p75": 30.63,
+        "p95": 30.667
+      },
+      "rh_pct": {
+        "n": 7,
+        "na_count": 0,
+        "min": 36.7,
+        "max": 40.2,
+        "mean": 38.6857,
+        "sd": 1.3533,
+        "median": 38.7,
+        "iqr": 2.1,
+        "p05": 36.91,
+        "p25": 37.75,
+        "p75": 39.85,
+        "p95": 40.14
+      },
+      "p_hpa": {
+        "n": 7,
+        "na_count": 0,
+        "min": 1002.2,
+        "max": 1002.4,
+        "mean": 1002.2571,
+        "sd": 0.0787,
+        "median": 1002.2,
+        "iqr": 0.1,
+        "p05": 1002.2,
+        "p25": 1002.2,
+        "p75": 1002.3,
+        "p95": 1002.37
+      },
+      "tds_mV": {
+        "n": 7,
+        "na_count": 0,
+        "min": 181.0,
+        "max": 188.0,
+        "mean": 182.2857,
+        "sd": 2.5635,
+        "median": 181.0,
+        "iqr": 1.0,
+        "p05": 181.0,
+        "p25": 181.0,
+        "p75": 182.0,
+        "p95": 186.2
+      },
+      "turb_adc_mV": {
+        "n": 7,
+        "na_count": 0,
+        "min": 1735.0,
+        "max": 1752.0,
+        "mean": 1741.7143,
+        "sd": 6.7259,
+        "median": 1739.0,
+        "iqr": 10.0,
+        "p05": 1735.3,
+        "p25": 1736.5,
+        "p75": 1746.5,
+        "p95": 1751.1
+      },
+      "ph_adc_mV": {
+        "n": 7,
+        "na_count": 0,
+        "min": 1506.0,
+        "max": 1664.0,
+        "mean": 1611.4286,
+        "sd": 62.0265,
+        "median": 1647.0,
+        "iqr": 86.5,
+        "p05": 1521.9,
+        "p25": 1572.5,
+        "p75": 1659.0,
+        "p95": 1663.4
+      },
+      "bat_adc_mV": {
+        "n": 7,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 142.0,
+        "mean": 142.0,
+        "sd": 0.0,
+        "median": 142.0,
+        "iqr": 0.0,
+        "p05": 142.0,
+        "p25": 142.0,
+        "p75": 142.0,
+        "p95": 142.0
+      },
+      "bat_V": {
+        "n": 7,
+        "na_count": 0,
+        "min": 0.28,
+        "max": 0.28,
+        "mean": 0.28,
+        "sd": 0.0,
+        "median": 0.28,
+        "iqr": 0.0,
+        "p05": 0.28,
+        "p25": 0.28,
+        "p75": 0.28,
+        "p95": 0.28
+      },
+      "t_air_minus_t_water_c": {
+        "n": 7,
+        "na_count": 0,
+        "min": 2.13,
+        "max": 2.79,
+        "mean": 2.3271,
+        "sd": 0.2146,
+        "median": 2.26,
+        "iqr": 0.075,
+        "p05": 2.157,
+        "p25": 2.24,
+        "p75": 2.315,
+        "p95": 2.658
+      },
+      "tds_est_ppm_uncal_25c": {
+        "n": 7,
+        "na_count": 0,
+        "min": 69.3285,
+        "max": 71.9788,
+        "mean": 69.9512,
+        "sd": 0.9246,
+        "median": 69.7822,
+        "iqr": 0.4531,
+        "p05": 69.3546,
+        "p25": 69.4156,
+        "p75": 69.8687,
+        "p95": 71.3717
+      },
+      "turb_clean_mV": {
+        "n": 7,
+        "na_count": 0,
+        "min": 1735.0,
+        "max": 1752.0,
+        "mean": 1741.7143,
+        "sd": 6.7259,
+        "median": 1739.0,
+        "iqr": 10.0,
+        "p05": 1735.3,
+        "p25": 1736.5,
+        "p75": 1746.5,
+        "p95": 1751.1
+      },
+      "lora_ok": {
+        "n": 7,
+        "ok_count": 7,
+        "ok_pct": 100.0
+      }
+    },
+    "seg2": {
+      "t_water_c": {
+        "n": 207,
+        "na_count": 0,
+        "min": 27.31,
+        "max": 29.56,
+        "mean": 28.9532,
+        "sd": 0.3976,
+        "median": 28.94,
+        "iqr": 0.56,
+        "p05": 28.56,
+        "p25": 28.69,
+        "p75": 29.25,
+        "p95": 29.542
+      },
+      "t_air_c": {
+        "n": 207,
+        "na_count": 0,
+        "min": 30.22,
+        "max": 31.49,
+        "mean": 30.7929,
+        "sd": 0.3495,
+        "median": 30.78,
+        "iqr": 0.615,
+        "p05": 30.3,
+        "p25": 30.46,
+        "p75": 31.075,
+        "p95": 31.32
+      },
+      "rh_pct": {
+        "n": 207,
+        "na_count": 0,
+        "min": 33.3,
+        "max": 48.9,
+        "mean": 42.2246,
+        "sd": 4.5461,
+        "median": 42.9,
+        "iqr": 7.65,
+        "p05": 34.36,
+        "p25": 38.65,
+        "p75": 46.3,
+        "p95": 47.74
+      },
+      "p_hpa": {
+        "n": 207,
+        "na_count": 0,
+        "min": 999.6,
+        "max": 1003.7,
+        "mean": 1002.1874,
+        "sd": 0.9223,
+        "median": 1002.4,
+        "iqr": 1.3,
+        "p05": 1000.53,
+        "p25": 1001.4,
+        "p75": 1002.7,
+        "p95": 1003.6
+      },
+      "tds_mV": {
+        "n": 207,
+        "na_count": 0,
+        "min": 185.0,
+        "max": 201.0,
+        "mean": 194.9952,
+        "sd": 3.0474,
+        "median": 195.0,
+        "iqr": 3.0,
+        "p05": 190.0,
+        "p25": 194.0,
+        "p75": 197.0,
+        "p95": 200.0
+      },
+      "turb_adc_mV": {
+        "n": 207,
+        "na_count": 0,
+        "min": 1520.0,
+        "max": 1549.0,
+        "mean": 1527.2415,
+        "sd": 3.9265,
+        "median": 1527.0,
+        "iqr": 4.0,
+        "p05": 1522.3,
+        "p25": 1525.0,
+        "p75": 1529.0,
+        "p95": 1532.0
+      },
+      "ph_adc_mV": {
+        "n": 207,
+        "na_count": 0,
+        "min": 1473.0,
+        "max": 1547.0,
+        "mean": 1527.4976,
+        "sd": 7.9866,
+        "median": 1527.0,
+        "iqr": 12.5,
+        "p05": 1518.0,
+        "p25": 1521.5,
+        "p75": 1534.0,
+        "p95": 1537.0
+      },
+      "bat_adc_mV": {
+        "n": 207,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 142.0,
+        "mean": 142.0,
+        "sd": 0.0,
+        "median": 142.0,
+        "iqr": 0.0,
+        "p05": 142.0,
+        "p25": 142.0,
+        "p75": 142.0,
+        "p95": 142.0
+      },
+      "bat_V": {
+        "n": 207,
+        "na_count": 0,
+        "min": 0.28,
+        "max": 0.28,
+        "mean": 0.28,
+        "sd": 0.0,
+        "median": 0.28,
+        "iqr": 0.0,
+        "p05": 0.28,
+        "p25": 0.28,
+        "p75": 0.28,
+        "p95": 0.28
+      },
+      "t_air_minus_t_water_c": {
+        "n": 207,
+        "na_count": 0,
+        "min": 1.2,
+        "max": 3.58,
+        "mean": 1.8396,
+        "sd": 0.3488,
+        "median": 1.76,
+        "iqr": 0.27,
+        "p05": 1.443,
+        "p25": 1.66,
+        "p75": 1.93,
+        "p95": 2.454
+      },
+      "tds_est_ppm_uncal_25c": {
+        "n": 207,
+        "na_count": 0,
+        "min": 71.2938,
+        "max": 77.0033,
+        "mean": 73.6875,
+        "sd": 1.2239,
+        "median": 73.3791,
+        "iqr": 1.9651,
+        "p05": 71.9216,
+        "p25": 72.7251,
+        "p75": 74.6902,
+        "p95": 75.6501
+      },
+      "turb_clean_mV": {
+        "n": 207,
+        "na_count": 0,
+        "min": 1520.0,
+        "max": 1549.0,
+        "mean": 1527.2415,
+        "sd": 3.9265,
+        "median": 1527.0,
+        "iqr": 4.0,
+        "p05": 1522.3,
+        "p25": 1525.0,
+        "p75": 1529.0,
+        "p95": 1532.0
+      },
+      "lora_ok": {
+        "n": 207,
+        "ok_count": 207,
+        "ok_pct": 100.0
+      }
+    },
+    "seg3": {
+      "t_water_c": {
+        "n": 670,
+        "na_count": 0,
+        "min": 26.75,
+        "max": 30.19,
+        "mean": 28.9674,
+        "sd": 0.6754,
+        "median": 29.0,
+        "iqr": 0.88,
+        "p05": 27.587,
+        "p25": 28.62,
+        "p75": 29.5,
+        "p95": 30.0
+      },
+      "t_air_c": {
+        "n": 670,
+        "na_count": 0,
+        "min": 29.42,
+        "max": 32.07,
+        "mean": 30.6892,
+        "sd": 0.5197,
+        "median": 30.73,
+        "iqr": 0.93,
+        "p05": 29.83,
+        "p25": 30.18,
+        "p75": 31.11,
+        "p95": 31.44
+      },
+      "rh_pct": {
+        "n": 670,
+        "na_count": 0,
+        "min": 29.1,
+        "max": 54.0,
+        "mean": 42.1542,
+        "sd": 6.4022,
+        "median": 42.75,
+        "iqr": 12.05,
+        "p05": 31.7,
+        "p25": 36.025,
+        "p75": 48.075,
+        "p95": 50.9
+      },
+      "p_hpa": {
+        "n": 670,
+        "na_count": 0,
+        "min": 998.9,
+        "max": 1004.7,
+        "mean": 1001.8216,
+        "sd": 1.4823,
+        "median": 1002.1,
+        "iqr": 2.2,
+        "p05": 999.4,
+        "p25": 1000.7,
+        "p75": 1002.9,
+        "p95": 1004.1
+      },
+      "tds_mV": {
+        "n": 670,
+        "na_count": 0,
+        "min": 201.0,
+        "max": 252.0,
+        "mean": 229.2821,
+        "sd": 15.0115,
+        "median": 235.0,
+        "iqr": 23.0,
+        "p05": 205.0,
+        "p25": 217.0,
+        "p75": 240.0,
+        "p95": 249.0
+      },
+      "turb_adc_mV": {
+        "n": 670,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 1543.0,
+        "mean": 1464.8209,
+        "sd": 266.1988,
+        "median": 1520.0,
+        "iqr": 18.0,
+        "p05": 1500.0,
+        "p25": 1508.0,
+        "p75": 1526.0,
+        "p95": 1531.0
+      },
+      "ph_adc_mV": {
+        "n": 670,
+        "na_count": 0,
+        "min": 1395.0,
+        "max": 1628.0,
+        "mean": 1522.5254,
+        "sd": 18.8834,
+        "median": 1520.0,
+        "iqr": 27.0,
+        "p05": 1497.0,
+        "p25": 1510.0,
+        "p75": 1537.0,
+        "p95": 1553.55
+      },
+      "bat_adc_mV": {
+        "n": 670,
+        "na_count": 0,
+        "min": 142.0,
+        "max": 142.0,
+        "mean": 142.0,
+        "sd": 0.0,
+        "median": 142.0,
+        "iqr": 0.0,
+        "p05": 142.0,
+        "p25": 142.0,
+        "p75": 142.0,
+        "p95": 142.0
+      },
+      "bat_V": {
+        "n": 670,
+        "na_count": 0,
+        "min": 0.28,
+        "max": 0.28,
+        "mean": 0.28,
+        "sd": 0.0,
+        "median": 0.28,
+        "iqr": 0.0,
+        "p05": 0.28,
+        "p25": 0.28,
+        "p75": 0.28,
+        "p95": 0.28
+      },
+      "t_air_minus_t_water_c": {
+        "n": 670,
+        "na_count": 0,
+        "min": 0.94,
+        "max": 4.0,
+        "mean": 1.7218,
+        "sd": 0.4179,
+        "median": 1.73,
+        "iqr": 0.44,
+        "p05": 1.1545,
+        "p25": 1.46,
+        "p75": 1.9,
+        "p95": 2.423
+      },
+      "tds_est_ppm_uncal_25c": {
+        "n": 670,
+        "na_count": 0,
+        "min": 76.0387,
+        "max": 93.4051,
+        "mean": 85.9169,
+        "sd": 5.2464,
+        "median": 87.3506,
+        "iqr": 9.3885,
+        "p05": 77.4379,
+        "p25": 81.5091,
+        "p75": 90.8976,
+        "p95": 92.6532
+      },
+      "turb_clean_mV": {
+        "n": 644,
+        "na_count": 26,
+        "min": 1404.0,
+        "max": 1543.0,
+        "mean": 1518.2267,
+        "sd": 10.6911,
+        "median": 1521.0,
+        "iqr": 16.0,
+        "p05": 1501.15,
+        "p25": 1510.0,
+        "p75": 1526.0,
+        "p95": 1531.0
+      },
+      "lora_ok": {
+        "n": 670,
+        "ok_count": 670,
+        "ok_pct": 100.0
+      }
+    }
+  },
+  "sampling_interval_jitter": {
+    "startup_burst_seq2_3": {
+      "n": 6,
+      "values_s": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "min_s": 5,
+      "max_s": 5
+    },
+    "steady_state_seq_ge_4": {
+      "n": 875,
+      "na_count": 0,
+      "min": 300.0,
+      "max": 301.0,
+      "mean": 300.0091,
+      "sd": 0.0952,
+      "median": 300.0,
+      "iqr": 0.0,
+      "p05": 300.0,
+      "p25": 300.0,
+      "p75": 300.0,
+      "p95": 300.0,
+      "exact_300s_count": 867,
+      "exact_301s_count": 8,
+      "other_dt_count": 0,
+      "max_gap_s": 301,
+      "gaps_gt_320s": 0
+    }
+  },
+  "tds_drift_and_correlations": {
+    "room_and_topup_context": {
+      "room_environment": "Indoor room with A/C set near ~30 C plus an electric fan running, promoting evaporative cooling of the two open-top halved plastic water bottles and gradual evaporative concentration of dissolved solids.",
+      "water_containers": "Two open-top halved plastic water bottles (separate container for pH probe vs TDS/DS18B20/MJKDZ probes to avoid Phase 1 ground-loop coupling).",
+      "operator_topup_note": "Operator recalls 1 single tap-water top-up during the 72.93 h run (exact clock time unlogged). Because Seg 3 contains 5 abrupt step discontinuities (two downward steps at seq 213 and seq 388 plus three handling steps during probe unplugging), a single full-Seg-3 linear trend is confounded and MUST NOT be interpreted as pure evaporation; undisturbed sub-windows are reported separately.",
+      "all_five_step_discontinuities": [
+        {
+          "segment_id": 3,
+          "seq_from": 212,
+          "seq_to": 213,
+          "approx_time_utc7": "2026-12-23T07:15:58+07:00",
+          "tds_from_mV": 224,
+          "tds_to_mV": 209,
+          "delta_tds_mV": -15,
+          "category": "abrupt_downward_step_candidate"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 270,
+          "seq_to": 271,
+          "approx_time_utc7": "2026-12-23T12:05:59+07:00",
+          "tds_from_mV": 210,
+          "tds_to_mV": 229,
+          "delta_tds_mV": 19,
+          "category": "maint_unplug_handling_step"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 282,
+          "seq_to": 283,
+          "approx_time_utc7": "2026-12-23T13:05:59+07:00",
+          "tds_from_mV": 233,
+          "tds_to_mV": 210,
+          "delta_tds_mV": -23,
+          "category": "maint_handling_step"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 288,
+          "seq_to": 289,
+          "approx_time_utc7": "2026-12-23T13:35:59+07:00",
+          "tds_from_mV": 213,
+          "tds_to_mV": 231,
+          "delta_tds_mV": 18,
+          "category": "maint_handling_step"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 387,
+          "seq_to": 388,
+          "approx_time_utc7": "2026-12-23T21:51:00+07:00",
+          "tds_from_mV": 252,
+          "tds_to_mV": 235,
+          "delta_tds_mV": -17,
+          "category": "abrupt_downward_step_candidate"
+        }
+      ],
+      "abrupt_downward_steps_candidates": [
+        {
+          "segment_id": 3,
+          "seq_from": 212,
+          "seq_to": 213,
+          "approx_time_utc7": "2026-12-23T07:15:58+07:00",
+          "tds_from_mV": 224,
+          "tds_to_mV": 209,
+          "delta_tds_mV": -15,
+          "category": "abrupt_downward_step_candidate"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 387,
+          "seq_to": 388,
+          "approx_time_utc7": "2026-12-23T21:51:00+07:00",
+          "tds_from_mV": 252,
+          "tds_to_mV": 235,
+          "delta_tds_mV": -17,
+          "category": "abrupt_downward_step_candidate"
+        }
+      ],
+      "maint_handling_steps": [
+        {
+          "segment_id": 3,
+          "seq_from": 270,
+          "seq_to": 271,
+          "approx_time_utc7": "2026-12-23T12:05:59+07:00",
+          "tds_from_mV": 210,
+          "tds_to_mV": 229,
+          "delta_tds_mV": 19,
+          "category": "maint_unplug_handling_step"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 282,
+          "seq_to": 283,
+          "approx_time_utc7": "2026-12-23T13:05:59+07:00",
+          "tds_from_mV": 233,
+          "tds_to_mV": 210,
+          "delta_tds_mV": -23,
+          "category": "maint_handling_step"
+        },
+        {
+          "segment_id": 3,
+          "seq_from": 288,
+          "seq_to": 289,
+          "approx_time_utc7": "2026-12-23T13:35:59+07:00",
+          "tds_from_mV": 213,
+          "tds_to_mV": 231,
+          "delta_tds_mV": 18,
+          "category": "maint_handling_step"
+        }
+      ]
+    },
+    "undisturbed_subwindows": {
+      "seg3_sub1_seq_4_212": {
+        "label": "Pre-first-step undisturbed window",
+        "seq_range": "4..212",
+        "n": 209,
+        "duration_h": 17.334,
+        "start_mV": 205,
+        "end_mV": 224,
+        "net_change_mV": 19,
+        "min_mV": 201,
+        "max_mV": 225,
+        "mean_mV": 213.9904,
+        "slope_mV_per_day": 33.0262,
+        "r2": 0.893475,
+        "p_value": 1.2848615620347108e-102
+      },
+      "seg3_sub2_seq_213_270": {
+        "label": "Flat pre-maintenance window after -15 mV step",
+        "seq_range": "213..270",
+        "n": 58,
+        "duration_h": 4.75,
+        "start_mV": 209,
+        "end_mV": 210,
+        "net_change_mV": 1,
+        "min_mV": 208,
+        "max_mV": 211,
+        "mean_mV": 209.4483,
+        "slope_mV_per_day": 7.565,
+        "r2": 0.264876,
+        "p_value": 3.578388122782397e-05
+      },
+      "seg3_sub3_seq_297_387": {
+        "label": "Post-seal window before -17 mV step",
+        "seq_range": "297..387",
+        "n": 91,
+        "duration_h": 7.5,
+        "start_mV": 235,
+        "end_mV": 252,
+        "net_change_mV": 17,
+        "min_mV": 235,
+        "max_mV": 252,
+        "mean_mV": 244.6484,
+        "slope_mV_per_day": 53.607,
+        "r2": 0.926314,
+        "p_value": 3.4738237838383645e-52
+      },
+      "seg3_sub4_seq_388_670_ex410": {
+        "label": "Post-step window to end (excluding seq 410 glitch)",
+        "seq_range": "388..670 (ex 410)",
+        "n": 282,
+        "duration_h": 23.5,
+        "start_mV": 235,
+        "end_mV": 248,
+        "net_change_mV": 13,
+        "min_mV": 233,
+        "max_mV": 249,
+        "mean_mV": 240.1986,
+        "slope_mV_per_day": 14.0916,
+        "r2": 0.70999,
+        "p_value": 3.0874892709394626e-77
+      }
+    },
+    "seg3_steady_seq_ge_4_confounded_reference": {
+      "n": 667,
+      "slope": 19.081024,
+      "intercept": 207.250191,
+      "r": 0.852802,
+      "r2": 0.727271,
+      "p_value": 8.712549137036712e-190,
+      "stderr": 0.453115,
+      "confounded_by_step_discontinuities": true,
+      "confounding_note": "Full-Seg-3 OLS (+19.08 mV/day, R2=0.7273) crosses 5 abrupt step discontinuities (seq 213: -15 mV, seq 271: +19 mV, seq 283: -23 mV, seq 289: +18 mV, seq 388: -17 mV) and is reported for reference only — NOT as a pure evaporation rate. Use raw net change (205 -> 248 mV, +43 mV) and undisturbed_subwindows instead.",
+      "slope_mV_per_day": 19.081,
+      "initial_10sample_mean_mV": 202.0,
+      "slope_pct_per_day_vs_initial": 9.4461,
+      "start_val_seq4_mV": 205,
+      "end_val_seq670_mV": 248,
+      "net_change_mV": 43,
+      "corr_with_t_water_c": {
+        "pearson_r": 0.1914,
+        "pearson_p": 6.387387937949763e-07,
+        "spearman_rho": 0.2223,
+        "spearman_p": 6.557534162263637e-09
+      },
+      "corr_with_rh_pct": {
+        "pearson_r": 0.0409,
+        "pearson_p": 0.2911818102827516,
+        "spearman_rho": -0.0108,
+        "spearman_p": 0.7804202443541594
+      },
+      "corr_with_t_air_c": {
+        "pearson_r": 0.2243,
+        "pearson_p": 4.685894798527202e-09,
+        "spearman_rho": 0.23,
+        "spearman_p": 1.8608124404060152e-09
+      },
+      "step_diff": {
+        "n_pairs": 666,
+        "mean_diff": 0.0646,
+        "sd_diff": 2.1431,
+        "rms_diff": 2.1424,
+        "mean_abs_diff": 1.0195,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 2.0,
+        "max_abs_diff": 23.0
+      }
+    },
+    "seg3_pre_maint_seq_4_270": {
+      "n": 267,
+      "slope": 10.919272,
+      "intercept": 207.921535,
+      "r": 0.432739,
+      "r2": 0.187263,
+      "p_value": 1.3040291639941038e-13,
+      "stderr": 1.397398,
+      "slope_mV_per_day": 10.9193,
+      "mean_mV": 213.0037
+    },
+    "seg3_during_maint_seq_271_296": {
+      "n": 26,
+      "min_mV": 209,
+      "max_mV": 233,
+      "mean_mV": 226.0,
+      "note": "Handling steps during MJKDZ unplugging window: seq 270->271 (+19 mV, 210->229 mV), seq 282->283 (-23 mV, 233->210 mV), and seq 288->289 (+18 mV, 213->231 mV)."
+    },
+    "seg3_post_maint_seq_297_670": {
+      "n": 374,
+      "slope": 2.993725,
+      "intercept": 236.314836,
+      "r": 0.215684,
+      "r2": 0.046519,
+      "p_value": 2.5903702758817017e-05,
+      "stderr": 0.702715,
+      "slope_mV_per_day": 2.9937,
+      "mean_mV": 241.3102
+    },
+    "all_steady_seq_ge_4_correlations": {
+      "corr_with_t_water_c": {
+        "pearson_r": 0.1287,
+        "pearson_p": 0.00013543069467050257,
+        "spearman_rho": 0.1689,
+        "spearman_p": 5.048729932513228e-07
+      },
+      "corr_with_rh_pct": {
+        "pearson_r": 0.0386,
+        "pearson_p": 0.2539789844972574,
+        "spearman_rho": 0.0327,
+        "spearman_p": 0.3333616644967399
+      }
+    }
+  },
+  "turbidity_pre_vs_post_seal": {
+    "pre_seal_seg3_seq_4_270": {
+      "n": 267,
+      "na_count": 0,
+      "min": 1514.0,
+      "max": 1537.0,
+      "mean": 1524.4045,
+      "sd": 4.7273,
+      "median": 1525.0,
+      "iqr": 7.0,
+      "p05": 1516.0,
+      "p25": 1521.0,
+      "p75": 1528.0,
+      "p95": 1531.0,
+      "step_diff": {
+        "n_pairs": 266,
+        "mean_diff": 0.0602,
+        "sd_diff": 1.7234,
+        "rms_diff": 1.7212,
+        "mean_abs_diff": 1.2932,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 3.0,
+        "max_abs_diff": 7.0
+      },
+      "linear_drift_mV_per_day": 13.9556,
+      "linear_drift_r2": 0.626614,
+      "temp_sensitivity": {
+        "corr_with_t_water_c": {
+          "pearson_r": -0.761,
+          "pearson_p": 1.0243043880625295e-51,
+          "spearman_rho": -0.7652,
+          "spearman_p": 1.3362486358303376e-52
+        },
+        "corr_with_t_air_c": {
+          "pearson_r": -0.8209,
+          "pearson_p": 1.9429372412871278e-66,
+          "spearman_rho": -0.779,
+          "spearman_p": 1.206947444110888e-55
+        },
+        "slope_vs_t_water_mV_per_C": -8.1138
+      }
+    },
+    "maint_unplugged_seg3_seq_271_296": {
+      "n": 26,
+      "na_count": 0,
+      "min": 142.0,
+      "max": 142.0,
+      "mean": 142.0,
+      "sd": 0.0,
+      "median": 142.0,
+      "iqr": 0.0,
+      "p05": 142.0,
+      "p25": 142.0,
+      "p75": 142.0,
+      "p95": 142.0,
+      "duration_h": 2.167,
+      "same_unit_ab_confirmed": true,
+      "sealant_material": "ZHANLIDA black electronic adhesive tube (rear code JC-804B)",
+      "sealant_location": "Potted into the rear blue plastic housing cavity around the 3-pin wire connector behind the green PCB, leaving the black optical U-slot open for water flow.",
+      "preceding_handling_seq": 268,
+      "preceding_handling_time_utc7": "2026-12-23T11:50:59+07:00",
+      "immediate_return_seq_297_298_mV": [
+        1542,
+        1543
+      ],
+      "lighting_context": "True same-unit A/B: the exact same MJKDZ probe was removed, potted with ZHANLIDA (JC-804B) black electronic adhesive in the rear blue housing cavity around the 3-pin connector behind the green PCB (leaving the black optical U-slot open), dried, and reconnected. Window curtains remained fully drawn throughout and the setup sat near the room entrance door; indoor room lighting was on during the 2026-12-23 sealing window (~12:06-14:16, preceded by handling at seq 268 ~11:51); immediately upon reconnection at seq 297-298 (~14:16-14:21), turbidity returned to 1542-1543 mV (consistent with pre-seal 1535-1537 mV)."
+    },
+    "post_seal_seg3_seq_297_670": {
+      "n": 374,
+      "na_count": 0,
+      "min": 1404.0,
+      "max": 1543.0,
+      "mean": 1513.738,
+      "sd": 11.5241,
+      "median": 1513.5,
+      "iqr": 17.0,
+      "p05": 1501.0,
+      "p25": 1505.0,
+      "p75": 1522.0,
+      "p95": 1531.0,
+      "step_diff": {
+        "n_pairs": 373,
+        "mean_diff": -0.1019,
+        "sd_diff": 7.671,
+        "rms_diff": 7.6614,
+        "mean_abs_diff": 1.9196,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 4.0,
+        "max_abs_diff": 101.0
+      },
+      "step_diff_excluding_single_spike_seq410": {
+        "n_pairs": 371,
+        "mean_diff": -0.1024,
+        "sd_diff": 2.0055,
+        "rms_diff": 2.0054,
+        "mean_abs_diff": 1.3854,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 4.0,
+        "max_abs_diff": 14.0
+      },
+      "temp_sensitivity_excluding_seq410": {
+        "n": 373,
+        "corr_with_t_water_c": {
+          "pearson_r": -0.7803,
+          "pearson_p": 1.2152220724649517e-77,
+          "spearman_rho": -0.7362,
+          "spearman_p": 6.922837663553884e-65
+        },
+        "corr_with_t_air_c": {
+          "pearson_r": -0.77,
+          "pearson_p": 2.131365531142233e-74,
+          "spearman_rho": -0.7112,
+          "spearman_p": 9.677625867473159e-59
+        },
+        "slope_vs_t_water_mV_per_C": -12.0945
+      },
+      "ambient_light_day_night_shift": {
+        "evening_drop_seq_390_to_391": {
+          "approx_time_utc7": "2026-12-23T22:06:00+07:00",
+          "turb_from_mV": 1522,
+          "turb_to_mV": 1508,
+          "delta_mV": -14
+        },
+        "overnight_seq_392_489_ex410": {
+          "n": 97,
+          "na_count": 0,
+          "min": 1497.0,
+          "max": 1511.0,
+          "mean": 1503.4639,
+          "sd": 2.7083,
+          "median": 1504.0,
+          "iqr": 4.0,
+          "p05": 1500.0,
+          "p25": 1501.0,
+          "p75": 1505.0,
+          "p95": 1508.0
+        },
+        "morning_rise_seq_489_to_498": {
+          "start_time_utc7": "2026-12-24T06:21:00+07:00",
+          "end_time_utc7": "2026-12-24T07:01:00+07:00",
+          "turb_seq_489_mV": 1507,
+          "turb_seq_490_mV": 1514,
+          "turb_seq_498_mV": 1525
+        },
+        "next_day_seq_498_599": {
+          "n": 102,
+          "na_count": 0,
+          "min": 1503.0,
+          "max": 1525.0,
+          "mean": 1517.1667,
+          "sd": 4.9314,
+          "median": 1518.0,
+          "iqr": 5.0,
+          "p05": 1505.05,
+          "p25": 1516.0,
+          "p75": 1521.0,
+          "p95": 1523.0
+        },
+        "lighting_geometry": "Window curtains were fully drawn/closed throughout; setup sat near the room entrance door, exposed only to indoor room lights and spill light from an adjacent bathroom (not window daylight).",
+        "note": "Open U-slot MJKDZ phototransistor exhibits a ~10-14 mV indoor lights-off/lights-on shift (combined with strong negative temperature sensitivity r = -0.76 to -0.82, NOT window sunrise/daylight): dropping 1522->1508 mV at seq 391 (~22:06), holding 1500-1506 mV overnight (median 1504 mV), and stepping back up to 1514-1525 mV at seq 490..498 (~06:21-07:01)."
+      },
+      "multi_channel_glitch_seq_410": {
+        "segment_id": 3,
+        "seq": 410,
+        "approx_time_utc7": "2026-12-23T23:41:00+07:00",
+        "tds_mV_seq_409_410_411": [
+          234,
+          251,
+          238
+        ],
+        "delta_tds_mV": 17,
+        "turb_adc_mV_seq_409_410_411": [
+          1505,
+          1404,
+          1505
+        ],
+        "delta_turb_mV": -101,
+        "ph_adc_mV_seq_409_410_411": [
+          1515,
+          1503,
+          1493
+        ],
+        "delta_ph_mV": -12,
+        "interpretation": "Unverified single-sample multi-channel excursion at seq 410 (TDS +17 mV, Turb -101 mV, pH -12 mV, recovering at seq 411). Operator does not recall the exact cause; possibly an accidental physical bump/disturbance or brief 5V-rail transient rather than a turbidity-only hardware fault."
+      },
+      "single_sample_spike_note": "Seg 3 seq 410 (approx 2026-12-23T23:41+07:00) recorded a multi-channel single-sample transient (Turb 1505->1404->1505 mV, TDS +17 mV, pH -12 mV), inflating raw post-seal Turb SD(diff) from 2.01 mV to 7.67 mV while median |diff| remained 1.0 mV.",
+      "linear_drift_mV_per_day": -12.7824,
+      "linear_drift_r2": 0.173361
+    },
+    "comparison_post_minus_pre": {
+      "mean_shift_mV": -10.6665,
+      "median_shift_mV": -11.5,
+      "sd_ratio_post_over_pre": 2.4378,
+      "welch_t_stat": -16.1025,
+      "welch_p_value": 9.320596579077126e-48,
+      "mannwhitney_u": 19816.0,
+      "mannwhitney_p_value": 7.428625624310542e-39,
+      "note": "Post-seal turbidity returned immediately to 1542-1543 mV (seq 297-298) matching pre-seal ~1535-1537 mV, indicating potting ZHANLIDA (JC-804B) black electronic adhesive in the rear blue housing cavity (around the 3-pin connector behind the green PCB, with the black optical U-slot left open) did not degrade the optical baseline; the -10.67 mV post-seal mean difference is largely explained by strong negative temperature sensitivity (r = -0.76 to -0.82 vs t_water/t_air) combined with ~10-14 mV indoor lights-off/lights-on room-light shifts (curtains fully drawn, no window daylight) on the open U-slot phototransistor."
+    }
+  },
+  "ph_warmup_drift_and_noise": {
+    "seg1": {
+      "seq_1_to_3_boot_burst": {
+        "values_mV": [
+          1506,
+          1559,
+          1586
+        ],
+        "delta_seq1_to_seq3_mV": 80
+      },
+      "seq_1_to_15": {
+        "n": 7,
+        "na_count": 0,
+        "min": 1506.0,
+        "max": 1664.0,
+        "mean": 1611.4286,
+        "sd": 62.0265,
+        "median": 1647.0,
+        "iqr": 86.5,
+        "p05": 1521.9,
+        "p25": 1572.5,
+        "p75": 1659.0,
+        "p95": 1663.4
+      },
+      "seq_4_to_15": {
+        "n": 4,
+        "na_count": 0,
+        "min": 1647.0,
+        "max": 1664.0,
+        "mean": 1657.25,
+        "sd": 7.6322,
+        "median": 1659.0,
+        "iqr": 8.75,
+        "p05": 1648.35,
+        "p25": 1653.75,
+        "p75": 1662.5,
+        "p95": 1663.7
+      },
+      "steady_state_seq_ge_16": {
+        "n": 0,
+        "na_count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "iqr": null,
+        "p05": null,
+        "p25": null,
+        "p75": null,
+        "p95": null
+      },
+      "step_diff_steady_seq_ge_16": {
+        "n_pairs": 0,
+        "sd_diff": null,
+        "mean_abs_diff": null,
+        "median_abs_diff": null,
+        "max_abs_diff": null
+      },
+      "step_diff_steady_seq_ge_4": {
+        "n_pairs": 3,
+        "mean_diff": 5.6667,
+        "sd_diff": 3.5119,
+        "rms_diff": 6.3509,
+        "mean_abs_diff": 5.6667,
+        "median_abs_diff": 6.0,
+        "p95_abs_diff": 8.7,
+        "max_abs_diff": 9.0
+      }
+    },
+    "seg2": {
+      "seq_1_to_3_boot_burst": {
+        "values_mV": [
+          1473,
+          1526,
+          1546
+        ],
+        "delta_seq1_to_seq3_mV": 73
+      },
+      "seq_1_to_15": {
+        "n": 15,
+        "na_count": 0,
+        "min": 1473.0,
+        "max": 1547.0,
+        "mean": 1533.2,
+        "sd": 17.6157,
+        "median": 1535.0,
+        "iqr": 6.5,
+        "p05": 1510.1,
+        "p25": 1534.0,
+        "p75": 1540.5,
+        "p95": 1546.3
+      },
+      "seq_4_to_15": {
+        "n": 12,
+        "na_count": 0,
+        "min": 1533.0,
+        "max": 1547.0,
+        "mean": 1537.75,
+        "sd": 4.8265,
+        "median": 1535.5,
+        "iqr": 5.75,
+        "p05": 1533.55,
+        "p25": 1534.0,
+        "p75": 1539.75,
+        "p95": 1546.45
+      },
+      "steady_state_seq_ge_16": {
+        "n": 192,
+        "na_count": 0,
+        "min": 1514.0,
+        "max": 1538.0,
+        "mean": 1527.0521,
+        "sd": 6.5799,
+        "median": 1526.0,
+        "iqr": 13.0,
+        "p05": 1518.0,
+        "p25": 1521.0,
+        "p75": 1534.0,
+        "p95": 1536.45
+      },
+      "step_diff_steady_seq_ge_16": {
+        "n_pairs": 191,
+        "mean_diff": -0.1099,
+        "sd_diff": 1.8074,
+        "rms_diff": 1.806,
+        "mean_abs_diff": 1.4188,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 3.0,
+        "max_abs_diff": 7.0
+      },
+      "step_diff_steady_seq_ge_4": {
+        "n_pairs": 203,
+        "mean_diff": -0.1527,
+        "sd_diff": 1.8243,
+        "rms_diff": 1.8262,
+        "mean_abs_diff": 1.4335,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 3.0,
+        "max_abs_diff": 7.0
+      },
+      "long_term_drift_seq_ge_16": {
+        "n": 192,
+        "slope": -2.83835,
+        "intercept": 1528.121825,
+        "r": -0.083236,
+        "r2": 0.006928,
+        "p_value": 0.251045529992597,
+        "stderr": 2.465291,
+        "slope_mV_per_day": -2.8384
+      },
+      "warmup_vs_steady_mean_diff_mV": 6.1479,
+      "seq1_minus_steady_mean_mV": -54.0521
+    },
+    "seg3": {
+      "seq_1_to_3_boot_burst": {
+        "values_mV": [
+          1395,
+          1442,
+          1462
+        ],
+        "delta_seq1_to_seq3_mV": 67
+      },
+      "seq_1_to_15": {
+        "n": 15,
+        "na_count": 0,
+        "min": 1395.0,
+        "max": 1513.0,
+        "mean": 1494.0,
+        "sd": 34.2261,
+        "median": 1508.0,
+        "iqr": 6.0,
+        "p05": 1427.9,
+        "p25": 1505.5,
+        "p75": 1511.5,
+        "p95": 1512.3
+      },
+      "seq_4_to_15": {
+        "n": 12,
+        "na_count": 0,
+        "min": 1505.0,
+        "max": 1513.0,
+        "mean": 1509.25,
+        "sd": 2.701,
+        "median": 1509.0,
+        "iqr": 5.0,
+        "p05": 1505.55,
+        "p25": 1507.0,
+        "p75": 1512.0,
+        "p95": 1512.45
+      },
+      "steady_state_seq_ge_16": {
+        "n": 655,
+        "na_count": 0,
+        "min": 1489.0,
+        "max": 1628.0,
+        "mean": 1523.1786,
+        "sd": 17.9052,
+        "median": 1520.0,
+        "iqr": 26.0,
+        "p05": 1497.0,
+        "p25": 1511.0,
+        "p75": 1537.0,
+        "p95": 1554.0
+      },
+      "step_diff_steady_seq_ge_16": {
+        "n_pairs": 654,
+        "mean_diff": 0.0489,
+        "sd_diff": 6.32,
+        "rms_diff": 6.3154,
+        "mean_abs_diff": 2.2875,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 6.0,
+        "max_abs_diff": 99.0
+      },
+      "step_diff_steady_seq_ge_4": {
+        "n_pairs": 666,
+        "mean_diff": 0.0571,
+        "sd_diff": 6.2687,
+        "rms_diff": 6.2642,
+        "mean_abs_diff": 2.2763,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 6.0,
+        "max_abs_diff": 99.0
+      },
+      "long_term_drift_seq_ge_16": {
+        "n": 655,
+        "slope": 6.065237,
+        "intercept": 1516.017182,
+        "r": 0.222572,
+        "r2": 0.049538,
+        "p_value": 8.523546007795732e-09,
+        "stderr": 1.039654,
+        "slope_mV_per_day": 6.0652
+      },
+      "warmup_vs_steady_mean_diff_mV": -29.1786,
+      "seq1_minus_steady_mean_mV": -128.1786
+    },
+    "overall_steady_seq_ge_16": {
+      "n": 847,
+      "na_count": 0,
+      "min": 1489.0,
+      "max": 1628.0,
+      "mean": 1524.0567,
+      "sd": 16.1321,
+      "median": 1522.0,
+      "iqr": 22.0,
+      "p05": 1498.0,
+      "p25": 1514.0,
+      "p75": 1536.0,
+      "p95": 1551.0,
+      "step_diff": {
+        "n_pairs": 845,
+        "mean_diff": 0.013,
+        "sd_diff": 5.6252,
+        "rms_diff": 5.6219,
+        "mean_abs_diff": 2.0911,
+        "median_abs_diff": 1.0,
+        "p95_abs_diff": 5.0,
+        "max_abs_diff": 99.0
+      }
+    },
+    "overall_steady_seq_ge_4_step_diff": {
+      "n_pairs": 872,
+      "mean_diff": 0.0275,
+      "sd_diff": 5.5606,
+      "rms_diff": 5.5575,
+      "mean_abs_diff": 2.0917,
+      "median_abs_diff": 1.0,
+      "p95_abs_diff": 5.0,
+      "max_abs_diff": 99.0
+    },
+    "cross_channel_step_noise_comparison_seg3_clean": {
+      "ph_adc_mV_sd_diff": 6.32,
+      "tds_mV_sd_diff": 2.1431,
+      "turb_clean_pre_sd_diff": 1.7234,
+      "turb_clean_post_sd_diff": 7.671
+    },
+    "hardware_caveat": "GPIO 39 pH divider (10k/10k) lacks the 100 nF C104 decoupling capacitor in Phase 1 hardware (`Sheet1.SchDoc`), and PH-4502C exhibits a 73-141 mV startup transient across seq 1..4 on every power cycle."
+  },
+  "open_lid_air_vs_water_offset": {
+    "overall_all_884": {
+      "n": 884,
+      "na_count": 0,
+      "min": 0.94,
+      "max": 4.0,
+      "mean": 1.7542,
+      "sd": 0.4076,
+      "median": 1.74,
+      "iqr": 0.39,
+      "p05": 1.2,
+      "p25": 1.52,
+      "p75": 1.91,
+      "p95": 2.467
+    },
+    "overall_steady_seq_ge_4": {
+      "n": 875,
+      "na_count": 0,
+      "min": 0.94,
+      "max": 4.0,
+      "mean": 1.7475,
+      "sd": 0.3983,
+      "median": 1.74,
+      "iqr": 0.39,
+      "p05": 1.197,
+      "p25": 1.52,
+      "p75": 1.91,
+      "p95": 2.39
+    },
+    "seg1": {
+      "n": 7,
+      "na_count": 0,
+      "min": 2.13,
+      "max": 2.79,
+      "mean": 2.3271,
+      "sd": 0.2146,
+      "median": 2.26,
+      "iqr": 0.075,
+      "p05": 2.157,
+      "p25": 2.24,
+      "p75": 2.315,
+      "p95": 2.658
+    },
+    "seg2": {
+      "n": 207,
+      "na_count": 0,
+      "min": 1.2,
+      "max": 3.58,
+      "mean": 1.8396,
+      "sd": 0.3488,
+      "median": 1.76,
+      "iqr": 0.27,
+      "p05": 1.443,
+      "p25": 1.66,
+      "p75": 1.93,
+      "p95": 2.454
+    },
+    "seg3": {
+      "n": 670,
+      "na_count": 0,
+      "min": 0.94,
+      "max": 4.0,
+      "mean": 1.7218,
+      "sd": 0.4179,
+      "median": 1.73,
+      "iqr": 0.44,
+      "p05": 1.1545,
+      "p25": 1.46,
+      "p75": 1.9,
+      "p95": 2.423
+    },
+    "corr_t_air_vs_t_water_all": {
+      "pearson_r": 0.7556,
+      "pearson_p": 3.176888520538791e-164,
+      "spearman_rho": 0.814,
+      "spearman_p": 2.7039655560958475e-210
+    },
+    "physical_context": {
+      "enclosure_lid_state": "ABS enclosure lid remained OPEN throughout the entire 72.93 h indoor tap-water test for ventilation.",
+      "water_containers": "Two open-top halved plastic water bottles (separate container for pH vs TDS/DS18B20/MJKDZ).",
+      "room_environment": "Indoor A/C set near ~30 C plus electric fan; open-lid housing air-vs-water offset (t_air_c - t_water_c = +1.75 +/- 0.41 C) reflects local ESP32/board warmth inside the open-lid ABS box combined with fan-driven evaporative cooling of the halved-bottle water.",
+      "peak_offset_event": {
+        "segment_id": 3,
+        "seq_range": [
+          280,
+          281
+        ],
+        "approx_time_utc7": [
+          "2026-12-23T12:50:59+07:00",
+          "2026-12-23T12:55:59+07:00"
+        ],
+        "t_water_c": [
+          26.75,
+          26.75
+        ],
+        "t_air_c": [
+          30.74,
+          30.75
+        ],
+        "delta_c": [
+          3.99,
+          4.0
+        ],
+        "note": "The +4.00 C maximum offset occurred during the MJKDZ sealing window because t_water dipped to 26.75 C while t_air remained steady at 30.74-30.75 C (water cooling/handling, not box overheating)."
+      }
+    }
+  },
+  "rls_5x5_tropical_indoor_barometer": {
+    "scope_disclaimer": "Short 48.7 h calm-weather numerical sanity check (0 real storms) on real tropical indoor BME280 pressure. Checks float32 stability and S1+S2 tide subtraction only; does NOT validate storm detection. Any +4 B Dual-EWMA (alpha_slow=0.04) result is an in-sample calm-only observation (NOT validated on real storms; storm recall unverified).",
+    "parameters_verbatim_paper1": {
+      "dt_min": 5,
+      "p_ref_hpa": 1010.0,
+      "lam": 0.99,
+      "p0_diag": 25.0,
+      "warmup_hours": 24.0,
+      "huber_cap_hpa": 0.5,
+      "ewma_alpha": 0.42,
+      "th_high_hpa": 0.55,
+      "th_low_hpa": 0.3,
+      "dwell_on_steps": 2,
+      "dwell_off_steps": 2,
+      "update_policy": "RLS and EWMA update on steady 5-min samples (seq >= 4) only; startup 5-s burst rows receive causal predictions without updating covariance."
+    },
+    "continuous_all_segments_csv_col": {
+      "integrity": {
+        "ram_bytes": 140,
+        "nan_or_inf_events": 0,
+        "max_cov_asymmetry": 0.0,
+        "min_cov_eigenvalue": 0.007338,
+        "max_cov_condition_number": 6343.33,
+        "f32_vs_f64_max_abs_hpa": 4.6e-05,
+        "f32_vs_f64_rms_hpa": 1.8e-05
+      },
+      "post_warmup_24h": {
+        "n_eval": 590,
+        "duration_h": 49.084,
+        "raw_p_sd_hpa": 1.3534,
+        "resid_rmse_hpa": 0.2384,
+        "resid_mae_hpa": 0.182,
+        "resid_sd_hpa": 0.2267,
+        "sd_reduction_pct": 83.25,
+        "resid_min_hpa": -0.4698,
+        "resid_max_hpa": 0.6976,
+        "resid_max_abs_hpa": 0.6976,
+        "ewma_min_hpa": -0.4445,
+        "ewma_max_hpa": 0.6559,
+        "raw_resid_ge_0p55_steps": 18,
+        "ewma_ge_0p55_steps": 16,
+        "storm_trigger_active_steps": 41,
+        "storm_trigger_false_alarm_episodes": 2,
+        "storm_trigger_duty_pct": 6.949,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.3989,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.4448,
+        "rls_s1_amp_mean_hpa": 1.079,
+        "rls_s2_amp_end_hpa": 1.2884,
+        "rls_s2_amp_mean_hpa": 1.5439,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1002.0496,
+          "s1_amp_hpa": 1.1063,
+          "s2_amp_hpa": 1.4744
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 0.0774,
+          "s1_amp_hpa": 0.0954,
+          "s2_amp_hpa": 0.0661
+        },
+        "s2_ols_suppression_pct": 95.52,
+        "s1_ols_suppression_pct": 91.38
+      }
+    },
+    "continuous_seg2_plus_seg3": {
+      "note": "Primary 48.7 h post-24h tropical indoor calm-weather sanity check spanning Seg 2 + Seg 3 (~72.7 h wall clock across 8.7-min SD-readout gap; 0 real storms).",
+      "integrity": {
+        "ram_bytes": 140,
+        "nan_or_inf_events": 0,
+        "max_cov_asymmetry": 0.0,
+        "min_cov_eigenvalue": 0.007338,
+        "max_cov_condition_number": 6376.045,
+        "f32_vs_f64_max_abs_hpa": 5.7e-05,
+        "f32_vs_f64_rms_hpa": 1.9e-05
+      },
+      "post_warmup_24h": {
+        "n_eval": 585,
+        "duration_h": 48.668,
+        "raw_p_sd_hpa": 1.3585,
+        "resid_rmse_hpa": 0.2393,
+        "resid_mae_hpa": 0.1827,
+        "resid_sd_hpa": 0.2271,
+        "sd_reduction_pct": 83.28,
+        "resid_min_hpa": -0.4699,
+        "resid_max_hpa": 0.6976,
+        "resid_max_abs_hpa": 0.6976,
+        "ewma_min_hpa": -0.4446,
+        "ewma_max_hpa": 0.6559,
+        "raw_resid_ge_0p55_steps": 18,
+        "ewma_ge_0p55_steps": 16,
+        "storm_trigger_active_steps": 41,
+        "storm_trigger_false_alarm_episodes": 2,
+        "storm_trigger_duty_pct": 7.009,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.399,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.4448,
+        "rls_s1_amp_mean_hpa": 1.0792,
+        "rls_s2_amp_end_hpa": 1.2884,
+        "rls_s2_amp_mean_hpa": 1.5428,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1002.049,
+          "s1_amp_hpa": 1.1072,
+          "s2_amp_hpa": 1.4734
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 0.0776,
+          "s1_amp_hpa": 0.095,
+          "s2_amp_hpa": 0.0658
+        },
+        "s2_ols_suppression_pct": 95.53,
+        "s1_ols_suppression_pct": 91.42
+      },
+      "v22_trigger_episodes": [
+        {
+          "segment_id": 3,
+          "seq_start": 416,
+          "seq_end": 443,
+          "approx_start_utc7": "2026-12-24T00:11:00+07:00",
+          "approx_end_utc7": "2026-12-24T02:26:00+07:00",
+          "n_steps": 28,
+          "duration_min": 140,
+          "peak_p_hpa": 1003.3,
+          "peak_resid_hpa": 0.6976,
+          "peak_ewma_hpa": 0.6559,
+          "max_rh_pct": 53.7
+        },
+        {
+          "segment_id": 3,
+          "seq_start": 516,
+          "seq_end": 528,
+          "approx_start_utc7": "2026-12-24T08:31:00+07:00",
+          "approx_end_utc7": "2026-12-24T09:31:00+07:00",
+          "n_steps": 13,
+          "duration_min": 65,
+          "peak_p_hpa": 1004.7,
+          "peak_resid_hpa": 0.5725,
+          "peak_ewma_hpa": 0.5727,
+          "max_rh_pct": 48.8
+        }
+      ]
+    },
+    "independent_seg3_cold_start": {
+      "note": "Strict single-boot monotonic uptime_s test (55.59 h total; 24.0 h warmup + 31.59 h post-warmup evaluation; zero wall-clock assumptions).",
+      "integrity": {
+        "ram_bytes": 140,
+        "nan_or_inf_events": 0,
+        "max_cov_asymmetry": 0.0,
+        "min_cov_eigenvalue": 0.007339,
+        "max_cov_condition_number": 6379.786,
+        "f32_vs_f64_max_abs_hpa": 4.2e-05,
+        "f32_vs_f64_rms_hpa": 1.8e-05
+      },
+      "post_warmup_24h": {
+        "n_eval": 380,
+        "duration_h": 31.584,
+        "raw_p_sd_hpa": 1.5133,
+        "resid_rmse_hpa": 0.2542,
+        "resid_mae_hpa": 0.1951,
+        "resid_sd_hpa": 0.2341,
+        "sd_reduction_pct": 84.53,
+        "resid_min_hpa": -0.4686,
+        "resid_max_hpa": 0.6946,
+        "resid_max_abs_hpa": 0.6946,
+        "ewma_min_hpa": -0.4226,
+        "ewma_max_hpa": 0.6521,
+        "raw_resid_ge_0p55_steps": 14,
+        "ewma_ge_0p55_steps": 15,
+        "storm_trigger_active_steps": 41,
+        "storm_trigger_false_alarm_episodes": 2,
+        "storm_trigger_duty_pct": 10.789,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.3973,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.4471,
+        "rls_s1_amp_mean_hpa": 1.1052,
+        "rls_s2_amp_end_hpa": 1.2886,
+        "rls_s2_amp_mean_hpa": 1.5013,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1002.2999,
+          "s1_amp_hpa": 1.3921,
+          "s2_amp_hpa": 1.4149
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 0.1319,
+          "s1_amp_hpa": 0.1412,
+          "s2_amp_hpa": 0.104
+        },
+        "s2_ols_suppression_pct": 92.65,
+        "s1_ols_suppression_pct": 89.86
+      },
+      "post_12h_diagnostic": {
+        "n_eval": 524,
+        "duration_h": 43.584,
+        "raw_p_sd_hpa": 1.4208,
+        "resid_rmse_hpa": 0.2425,
+        "resid_mae_hpa": 0.1852,
+        "resid_sd_hpa": 0.2281,
+        "sd_reduction_pct": 83.94,
+        "resid_min_hpa": -0.4686,
+        "resid_max_hpa": 0.6946,
+        "resid_max_abs_hpa": 0.6946,
+        "ewma_min_hpa": -0.4226,
+        "ewma_max_hpa": 0.6521,
+        "raw_resid_ge_0p55_steps": 16,
+        "ewma_ge_0p55_steps": 15,
+        "storm_trigger_active_steps": 41,
+        "storm_trigger_false_alarm_episodes": 2,
+        "storm_trigger_duty_pct": 7.824,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.3973,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.4471,
+        "rls_s1_amp_mean_hpa": 1.0994,
+        "rls_s2_amp_end_hpa": 1.2886,
+        "rls_s2_amp_mean_hpa": 1.5137,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1002.0977,
+          "s1_amp_hpa": 1.1187,
+          "s2_amp_hpa": 1.5164
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 0.0836,
+          "s1_amp_hpa": 0.0944,
+          "s2_amp_hpa": 0.0267
+        },
+        "s2_ols_suppression_pct": 98.24,
+        "s1_ols_suppression_pct": 91.56
+      },
+      "sensitivity_updating_on_boot_burst_too": {
+        "post_warmup_24h": {
+          "n_eval": 380,
+          "duration_h": 31.584,
+          "raw_p_sd_hpa": 1.5133,
+          "resid_rmse_hpa": 0.2546,
+          "resid_mae_hpa": 0.1954,
+          "resid_sd_hpa": 0.2343,
+          "sd_reduction_pct": 84.52,
+          "resid_min_hpa": -0.4687,
+          "resid_max_hpa": 0.6951,
+          "resid_max_abs_hpa": 0.6951,
+          "ewma_min_hpa": -0.4226,
+          "ewma_max_hpa": 0.6526,
+          "raw_resid_ge_0p55_steps": 14,
+          "ewma_ge_0p55_steps": 15,
+          "storm_trigger_active_steps": 41,
+          "storm_trigger_false_alarm_episodes": 2,
+          "storm_trigger_duty_pct": 10.789,
+          "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.3975,
+          "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+          "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+          "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+          "rls_s1_amp_end_hpa": 1.4471,
+          "rls_s1_amp_mean_hpa": 1.1057,
+          "rls_s2_amp_end_hpa": 1.2886,
+          "rls_s2_amp_mean_hpa": 1.5017,
+          "ols_raw_harmonics": {
+            "dc_hpa": 1002.2999,
+            "s1_amp_hpa": 1.3921,
+            "s2_amp_hpa": 1.4149
+          },
+          "ols_resid_harmonics": {
+            "dc_hpa": 0.1323,
+            "s1_amp_hpa": 0.1409,
+            "s2_amp_hpa": 0.1047
+          },
+          "s2_ols_suppression_pct": 92.6,
+          "s1_ols_suppression_pct": 89.88
+        }
+      }
+    },
+    "independent_seg2_cold_start": {
+      "note": "Seg 2 spans 17.00 h (< 24.0 h Paper #1 warmup threshold); post_6h and post_12h diagnostics shown for convergence inspection only.",
+      "integrity": {
+        "ram_bytes": 140,
+        "nan_or_inf_events": 0,
+        "max_cov_asymmetry": 0.0,
+        "min_cov_eigenvalue": 0.007875,
+        "max_cov_condition_number": 6375.143,
+        "f32_vs_f64_max_abs_hpa": 4.2e-05,
+        "f32_vs_f64_rms_hpa": 1.8e-05
+      },
+      "post_6h_diagnostic": {
+        "n_eval": 133,
+        "duration_h": 11.001,
+        "raw_p_sd_hpa": 1.097,
+        "resid_rmse_hpa": 0.16,
+        "resid_mae_hpa": 0.134,
+        "resid_sd_hpa": 0.1306,
+        "sd_reduction_pct": 88.1,
+        "resid_min_hpa": -0.381,
+        "resid_max_hpa": 0.18,
+        "resid_max_abs_hpa": 0.381,
+        "ewma_min_hpa": 0.0,
+        "ewma_max_hpa": 0.0,
+        "raw_resid_ge_0p55_steps": 0,
+        "ewma_ge_0p55_steps": 0,
+        "storm_trigger_active_steps": 0,
+        "storm_trigger_false_alarm_episodes": 0,
+        "storm_trigger_duty_pct": 0.0,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.2183,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.672,
+        "rls_s1_amp_mean_hpa": 1.9335,
+        "rls_s2_amp_end_hpa": 1.8365,
+        "rls_s2_amp_mean_hpa": 1.4282,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1001.4022,
+          "s1_amp_hpa": 1.7674,
+          "s2_amp_hpa": 2.0289
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 0.6502,
+          "s1_amp_hpa": 1.1328,
+          "s2_amp_hpa": 0.3955
+        },
+        "s2_ols_suppression_pct": 80.51,
+        "s1_ols_suppression_pct": 35.91
+      },
+      "post_12h_diagnostic": {
+        "n_eval": 61,
+        "duration_h": 5.0,
+        "raw_p_sd_hpa": 1.3568,
+        "resid_rmse_hpa": 0.2017,
+        "resid_mae_hpa": 0.179,
+        "resid_sd_hpa": 0.1182,
+        "sd_reduction_pct": 91.29,
+        "resid_min_hpa": -0.381,
+        "resid_max_hpa": 0.18,
+        "resid_max_abs_hpa": 0.381,
+        "ewma_min_hpa": 0.0,
+        "ewma_max_hpa": 0.0,
+        "raw_resid_ge_0p55_steps": 0,
+        "ewma_ge_0p55_steps": 0,
+        "storm_trigger_active_steps": 0,
+        "storm_trigger_false_alarm_episodes": 0,
+        "storm_trigger_duty_pct": 0.0,
+        "in_sample_calm_only_dual_ewma_hp_max_hpa": 0.1871,
+        "in_sample_calm_only_dual_ewma_hp_false_alarm_episodes": 0,
+        "in_sample_calm_only_dual_ewma_hp_active_steps": 0,
+        "dual_ewma_hp_disclaimer": "In-sample calm-only observation (0 real storms; NOT validated on real storms; storm recall unverified).",
+        "rls_s1_amp_end_hpa": 1.672,
+        "rls_s1_amp_mean_hpa": 1.196,
+        "rls_s2_amp_end_hpa": 1.8365,
+        "rls_s2_amp_mean_hpa": 1.5344,
+        "ols_raw_harmonics": {
+          "dc_hpa": 1018.075,
+          "s1_amp_hpa": 23.3386,
+          "s2_amp_hpa": 8.209
+        },
+        "ols_resid_harmonics": {
+          "dc_hpa": 8.0519,
+          "s1_amp_hpa": 11.3835,
+          "s2_amp_hpa": 3.1614
+        },
+        "s2_ols_suppression_pct": 61.49,
+        "s1_ols_suppression_pct": 51.22
+      }
+    }
+  }
+}

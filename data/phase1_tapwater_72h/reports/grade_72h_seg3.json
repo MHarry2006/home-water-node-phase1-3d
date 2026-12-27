@@ -1,0 +1,285 @@
+{
+  "overall_verdict": "FAIL",
+  "fatal_error": null,
+  "target_hours": 72.0,
+  "expected_interval_s": 300.0,
+  "sd_file": "phase1_node1_tapwater_72h_20261221_20261224.csv",
+  "gw_file": null,
+  "sd_rows": 670,
+  "gw_rows": 0,
+  "summary_counts": {
+    "PASS": 12,
+    "WARN": 3,
+    "FAIL": 2,
+    "SKIP": 0
+  },
+  "checks": [
+    {
+      "check_id": "sd_syntax",
+      "category": "syntax",
+      "status": "PASS",
+      "title": "Node SD CSV integrity",
+      "detail": "884 valid rows, 0 malformed rows (repeated headers=0).",
+      "vi_summary": "File Node SD dung dinh dang (884 dong hop le, 0 dong loi).",
+      "metrics": {
+        "valid_rows": 884,
+        "malformed_rows": 0,
+        "repeated_headers": 0
+      }
+    },
+    {
+      "check_id": "sd_session_scope",
+      "category": "continuity",
+      "status": "PASS",
+      "title": "SD historical epoch scoping",
+      "detail": "Excluded 2 older SD boot epoch(s) predating the active Gateway session (pass --include-prior-sd-epochs to force whole-SD).",
+      "vi_summary": "Da tu dong bo qua 2 dot log cu tren the SD truoc phien Gateway hien tai.",
+      "metrics": {
+        "ignored_prior_sd_epochs": 2
+      }
+    },
+    {
+      "check_id": "duration_coverage",
+      "category": "coverage",
+      "status": "FAIL",
+      "title": "Test duration coverage",
+      "detail": "Node active=55.59h / target 72.0h (77.2%, pkts=670 ~77.5%). [gw_uptime=0.00h, pc_wall=0.00h, dead_downtime=0.00h]",
+      "vi_summary": "Thoi luong Bo 1 hoat dong thuc: 55.59/72.0 gio (77.2% muc tieu, 670 goi; mat ket noi/chet may ~0.00h).",
+      "metrics": {
+        "effective_hours": 55.587,
+        "target_hours": 72.0,
+        "coverage_pct": 77.2,
+        "packet_yield_pct": 77.55,
+        "node_uptime_hours": 55.587,
+        "gw_uptime_hours": 0.0,
+        "pc_wall_hours": 0.0,
+        "dead_downtime_hours": 0.0
+      }
+    },
+    {
+      "check_id": "startup_burst",
+      "category": "cadence",
+      "status": "PASS",
+      "title": "Startup burst cadence (3x ~5s)",
+      "detail": "Startup burst (~5s) verified across 1 epoch(s): [5, 5] s.",
+      "vi_summary": "3 goi khoi dong dau cach ~5s dat chuan ([5, 5] s).",
+      "metrics": {
+        "burst_intervals_s": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "check_id": "steady_cadence",
+      "category": "cadence",
+      "status": "PASS",
+      "title": "Steady cadence (~300s)",
+      "detail": "n=667, median=300.0s, mean=300.0s, min=300s, max=301s, out_of_tol=0 (0.00%)",
+      "vi_summary": "Nhip do on dinh trung vi 300.0s (muc tieu 300s), lech nhip 0/667 lan (0.00%).",
+      "metrics": {
+        "count": 667,
+        "min_s": 300,
+        "median_s": 300,
+        "mean_s": 300.01,
+        "max_s": 301,
+        "out_of_tol_count": 0,
+        "out_of_tol_pct": 0.0
+      }
+    },
+    {
+      "check_id": "large_gaps",
+      "category": "cadence",
+      "status": "PASS",
+      "title": "Large time / sequence gaps",
+      "detail": "Node stall gaps (> 450s)=0 (max=0s); inter-epoch dead gaps=0 (max=0s); seq skip events=0 (max streak=0 pkts); PC/GW gaps=0 (max=0s).",
+      "vi_summary": "Khoang trong lon: treo chu ky=0 (max 0s), chet may giua cac lan reboot=0 (max 0s), nhay seq=0 lan (dai nhat 0 goi).",
+      "metrics": {
+        "stall_gap_count": 0,
+        "max_stall_s": 0,
+        "inter_epoch_dead_gaps": 0,
+        "max_inter_epoch_gap_s": 0.0,
+        "seq_skip_events": 0,
+        "max_seq_skip_streak": 0,
+        "pc_wall_gap_count": 0,
+        "max_pc_wall_gap_s": 0.0,
+        "max_gw_uptime_gap_s": 0
+      }
+    },
+    {
+      "check_id": "node_reboots",
+      "category": "continuity",
+      "status": "PASS",
+      "title": "Node reboots / backward seq",
+      "detail": "Node backward-seq reboots=0 (SD=0, GW=N/A); Gateway reboots=0.",
+      "vi_summary": "So lan Bo 1 tu khoi dong lai (tut seq/WDT): 0 lan; Bo 2 Gateway reset: 0 lan.",
+      "metrics": {
+        "node_reboots": 0,
+        "gw_reboots": 0
+      }
+    },
+    {
+      "check_id": "duplicate_seq",
+      "category": "continuity",
+      "status": "PASS",
+      "title": "Duplicate seq check",
+      "detail": "Duplicate seq count=0 (0.00%).",
+      "vi_summary": "Goi trung lap seq: 0 goi (0.00%).",
+      "metrics": {
+        "duplicate_seq": 0,
+        "duplicate_pct": 0.0
+      }
+    },
+    {
+      "check_id": "sd_only_continuity",
+      "category": "continuity",
+      "status": "PASS",
+      "title": "Node SD-only TX & SD sequence continuity",
+      "detail": "SD unique packets=670, intra_skips=0, lora_ok=1 rate=100.00% (670/670). Provide --gw to verify true over-the-air Gateway PDR%.",
+      "vi_summary": "The SD co 670 goi, thieu seq noi bo=0, ty le TX bao OK=100.00%. Can them file Gateway (--gw) de biet PDR thu that.",
+      "metrics": {
+        "sd_unique_packets": 670,
+        "sd_intra_skips": 0,
+        "lora_ok_pct": 100.0
+      }
+    },
+    {
+      "check_id": "sensor_t_water_c",
+      "category": "sensor",
+      "status": "WARN",
+      "title": "Digital sensor: t_water_c",
+      "detail": "min=26.75, med=29.00, max=30.19 C; NA=0/670; max_const_run=14. Issues: flat reading for 14 consecutive samples",
+      "vi_summary": "Cam bien t_water_c co van de (flat reading for 14 consecutive samples).",
+      "metrics": {
+        "valid_count": 670,
+        "na_count": 0,
+        "na_pct": 0.0,
+        "min": 26.75,
+        "median": 29.0,
+        "max": 30.19,
+        "max_constant_run": 14,
+        "oob_count": 0,
+        "sentinel_count": 0
+      }
+    },
+    {
+      "check_id": "sensor_t_air_c",
+      "category": "sensor",
+      "status": "PASS",
+      "title": "Digital sensor: t_air_c",
+      "detail": "min=29.42, med=30.73, max=32.07 C; NA=0/670; max_const_run=3.",
+      "vi_summary": "Cam bien t_air_c: min=29.42, med=30.73, max=32.07 C.",
+      "metrics": {
+        "valid_count": 670,
+        "na_count": 0,
+        "na_pct": 0.0,
+        "min": 29.42,
+        "median": 30.73,
+        "max": 32.07,
+        "max_constant_run": 3,
+        "oob_count": 0,
+        "sentinel_count": 0
+      }
+    },
+    {
+      "check_id": "sensor_rh_pct",
+      "category": "sensor",
+      "status": "PASS",
+      "title": "Digital sensor: rh_pct",
+      "detail": "min=29.10, med=42.75, max=54.00 %; NA=0/670; max_const_run=3.",
+      "vi_summary": "Cam bien rh_pct: min=29.10, med=42.75, max=54.00 %.",
+      "metrics": {
+        "valid_count": 670,
+        "na_count": 0,
+        "na_pct": 0.0,
+        "min": 29.1,
+        "median": 42.75,
+        "max": 54.0,
+        "max_constant_run": 3,
+        "oob_count": 0,
+        "sentinel_count": 0
+      }
+    },
+    {
+      "check_id": "sensor_p_hpa",
+      "category": "sensor",
+      "status": "PASS",
+      "title": "Digital sensor: p_hpa",
+      "detail": "min=998.90, med=1002.10, max=1004.70 hPa; NA=0/670; max_const_run=10.",
+      "vi_summary": "Cam bien p_hpa: min=998.90, med=1002.10, max=1004.70 hPa.",
+      "metrics": {
+        "valid_count": 670,
+        "na_count": 0,
+        "na_pct": 0.0,
+        "min": 998.9,
+        "median": 1002.1,
+        "max": 1004.7,
+        "max_constant_run": 10,
+        "oob_count": 0,
+        "sentinel_count": 0
+      }
+    },
+    {
+      "check_id": "sensor_tds_mV",
+      "category": "sensor",
+      "status": "PASS",
+      "title": "ADC sensor: tds_mV (SMT3251)",
+      "detail": "min=201, med=235, max=252 mV; max_const_run=9.",
+      "vi_summary": "Cam bien TDS (mV): trung vi 235 mV.",
+      "metrics": {
+        "min": 201.0,
+        "median": 235.0,
+        "max": 252.0,
+        "max_constant_run": 9,
+        "saturated_count": 0
+      }
+    },
+    {
+      "check_id": "sensor_turb_adc_mV",
+      "category": "sensor",
+      "status": "FAIL",
+      "title": "ADC sensor: turb_adc_mV (MJKDZ <2500 mV)",
+      "detail": "min=142, med=1520, max=1543 mV; max_const_run=26. Issues: transient low turbidity <800 mV (26x); frozen/stuck for 26 samples",
+      "vi_summary": "Cam bien do duc (GPIO34) CANH BAO/LOI: transient low turbidity <800 mV (26x); frozen/stuck for 26 samples.",
+      "metrics": {
+        "min": 142.0,
+        "median": 1520.0,
+        "max": 1543.0,
+        "over_2500_count": 0,
+        "dirty_below_800_count": 26,
+        "max_constant_run": 26
+      }
+    },
+    {
+      "check_id": "sensor_ph_adc_mV",
+      "category": "sensor",
+      "status": "WARN",
+      "title": "ADC sensor: ph_adc_mV (PH-4502C & ground-loop)",
+      "detail": "min=1395, med=1520, max=1628 mV, drift=20.5 mV, std=18.9 mV, max_const_run=7. Issues: drift/ground-loop risk with active TDS (drift=20.5mV, range=233mV, r=0.30) — Pha 1 has NO isolation relay: NEVER submerge pH & TDS in same cup!",
+      "vi_summary": "Kenh pH (GPIO39): trung vi 1520 mV, troi 20.5 mV. Chu y: drift/ground-loop risk with active TDS (drift=20.5mV, range=233mV, r=0.30) — Pha 1 has NO isolation relay: NEVER submerge pH & TDS in same cup!.",
+      "metrics": {
+        "min": 1395.0,
+        "median": 1520.0,
+        "max": 1628.0,
+        "drift_mV": 20.51,
+        "std_mV": 18.87,
+        "corr_with_tds": 0.3,
+        "max_constant_run": 7
+      }
+    },
+    {
+      "check_id": "sensor_battery",
+      "category": "sensor",
+      "status": "WARN",
+      "title": "Battery consistency (bat_adc_mV vs bat_V)",
+      "detail": "1S 18650 connected (0.28..0.28 V); formula mismatches=0. Issues: battery discharged below 3.0 V (min=0.28 V); bat_adc_mV identical for 670 samples",
+      "vi_summary": "Pin CN3791: 1S 18650 connected (0.28..0.28 V). Canh bao/Loi: battery discharged below 3.0 V (min=0.28 V); bat_adc_mV identical for 670 samples.",
+      "metrics": {
+        "min_V": 0.28,
+        "max_V": 0.28,
+        "median_adc_mV": 142.0,
+        "formula_mismatches": 0
+      }
+    }
+  ]
+}
